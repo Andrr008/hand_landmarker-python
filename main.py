@@ -17,13 +17,14 @@ hands = mp_hands.Hands()
 
 mp_draw = mp.solutions.drawing_utils
 
+# delay agar teks berubah dahulu
 def play_delayed(soundName):
     time.sleep(0.3)  
     pygame.mixer.music.load(soundName)
     pygame.mixer.music.play()
 
+# play sound
 def soundPlay(soundName):
-    # Jalankan secara asinkron (background thread) agar kamera tidak freeze
     threading.Thread(target=play_delayed, args=(soundName,), daemon=True).start()
 
 flag = False
@@ -45,29 +46,28 @@ while True:
             # deteksi tangan kiri atau kanan
             hand_label = results.multi_handedness[idx].classification[0].label
             # Thumb — arah x tergantung tangan kiri/kanan
-            # Catatan: mediapipe mirror, jadi "Right" = tangan kiri di layar
+            # mediapipe mirror, jadi "Right" = tangan kiri di layar
             if hand_label == "Right":
                 if lm[4].x < lm[3].x:
                     finger_count += 1
             else:
                 if lm[4].x > lm[3].x:
                     finger_count += 1
-            # 4 jari lainnya: bandingkan tip vs MCP (lebih stabil)
-            # Index: tip=8, mcp=5
+
             if lm[8].y < lm[5].y:
                 finger_count += 1
-            # Middle: tip=12, mcp=9
+            
             if lm[12].y < lm[9].y:
                 finger_count += 1
-            # Ring: tip=16, mcp=13
+            
             if lm[16].y < lm[13].y:
                 finger_count += 1
-            # Pinky: tip=20, mcp=17
+            
             if lm[20].y < lm[17].y:
                 finger_count += 1
     
     if results.multi_hand_landmarks:
-        # Reset flag jika jumlah jari terdeteksi berubah (gestur berubah)
+        # Reset flag jika jumlah jari berubah
         if finger_count != last_finger_count:
             flag = False
             last_finger_count = finger_count
@@ -94,11 +94,13 @@ while True:
         flag = False
         last_finger_count = -1
     
+    # custom teks agar tengah
     h, w, _ = cap.shape
     (text_width, text_height), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 1, 2)
     x = (w - text_width) // 2
     y = h - 50
     cv2.putText(cap, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 255), 2)
+    
     cv2.imshow("Hand Signs", cap)
     if cv2.waitKey(1) & 0xFF == ord('c'):
         break

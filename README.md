@@ -1,13 +1,12 @@
 # Hand Gesture Recognition with Sound Feedback
 
-Proyek ini mendeteksi gestur tangan (jumlah jari) secara real-time menggunakan webcam, menampilkan teks yang rata tengah di bawah layar secara dinamis, dan memutar rekaman suara (.mp3) secara asinkron berdasarkan gestur yang terdeteksi.
+Mendeteksi gestur tangan (jumlah jari) secara real-time, menampilkan teks yang rata tengah di bawah layar secara dinamis, dan memutar rekaman suara (.mp3) berdasarkan gestur yang terdeteksi.
 
 ## Fitur Utama
 
-- **Real-time Hand Tracking**: Menggunakan MediaPipe untuk mendeteksi landmarks tangan secara mulus.
+- **Real-time Hand Tracking**: MediaPipe untuk mendeteksi landmarks tangan secara mulus.
 - **Deteksi Jumlah Jari yang Akurat**: Membedakan jempol kiri/kanan berdasarkan handedness dan menggunakan perbandingan posisi sendi jari (Tip vs MCP) yang stabil.
-- **Teks Rata Tengah Dinamis**: Teks di bagian bawah layar otomatis berada di tengah menggunakan `cv2.getTextSize`.
-- **Pemutaran Suara Asinkron**: Suara dimainkan menggunakan `pygame.mixer` lewat background thread sehingga kamera tidak membeku (*freeze*).
+- **Pemutaran Suara**: Suara dimainkan menggunakan `pygame.mixer` lewat background thread sehingga kamera tidak membeku (*freeze*).
 
 ## Struktur Gestur & Suara
 
@@ -17,19 +16,16 @@ Proyek ini mendeteksi gestur tangan (jumlah jari) secara real-time menggunakan w
 | **1 Jari** | "akan saya lawan" | `jokowi-saya-akan-lawan.mp3` | 0.3 Detik |
 | **5 Jari** | "Hey Antek Antek Asing" | `hey-antek-asing.mp3` | 0.3 Detik |
 
-> [!NOTE]
-> File `.mp3` di atas tidak disediakan langsung di repository ini. Anda perlu mengunduhnya sendiri.
 
-## Sumber File MP3
-Anda dapat mencari dan mengunduh efek suara atau rekaman suara mp3 yang sesuai melalui situs:
+## Sumber File MP3:
 [Myinstants Indonesia](https://www.myinstants.com/en/index/id/)
 
 ## Cara Menjalankan Proyek
 
-### 1. Prasyarat
-Pastikan Anda sudah menginstal Python 3.10 ke atas pada sistem Anda.
+### 1. Menggunakan Python 3.10
+Pastikan Anda sudah menginstal Python 3.10 keatas.
 
-### 2. Membuat Virtual Environment (Opsional tapi disarankan)
+### 2. Membuat Virtual Environment (Opsional dan bisa dilewati)
 ```bash
 python -m venv venv
 ```
@@ -43,16 +39,13 @@ Aktifkan virtual environment:
   source venv/bin/activate
   ```
 
-### 3. Menginstal Dependensi
+### 3. Instal Dependensi
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Menyiapkan File Suara
-Unduh file mp3 dari [Myinstants](https://www.myinstants.com/en/index/id/) dan simpan di direktori utama proyek dengan nama:
-- `hidup-jokowi.mp3`
-- `jokowi-saya-akan-lawan.mp3`
-- `hey-antek-asing.mp3`
+### 4. File Suara
+Unduh file mp3 dari dan simpan di direktori utama proyek
 
 ### 5. Menjalankan Program
 ```bash
